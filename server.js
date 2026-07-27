@@ -40,6 +40,7 @@ function info() {
   const inKubernetes = Boolean(process.env.KUBERNETES_SERVICE_HOST);
   return {
     pod: os.hostname(),
+    cluster: process.env.ZEUS_CLUSTER || null,
     namespace: readNamespace(),
     environment: inKubernetes ? 'Kubernetes' : 'Local',
     node: process.version,
@@ -56,6 +57,7 @@ app.get('/', (req, res) => {
   const i = info();
   const tiles = [
     ['Pod', i.pod],
+    ['Cluster', i.cluster || '—'],
     ['Namespace', i.namespace || '—'],
     ['Environment', i.environment],
     ['Node.js', i.node],
